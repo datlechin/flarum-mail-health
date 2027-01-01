@@ -66,6 +66,7 @@ If this extension is useful to you, you can sponsor the work via [GitHub Sponsor
 
 ## Links
 
+- [Discuss](https://discuss.flarum.org/d/40811)
 - [Packagist](https://packagist.org/packages/datlechin/flarum-mail-health)
 - [GitHub](https://github.com/datlechin/flarum-mail-health)
 - [Report an issue](https://github.com/datlechin/flarum-mail-health/issues)
