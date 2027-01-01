@@ -13,3 +13,5 @@ All notable changes to this extension are listed here. It follows [Semantic Vers
 - A list of emails that could not be sent, kept for 30 days, and a dashboard alert.
 - `php flarum mail-health:prune`, run daily, deletes old failures.
 - English and Vietnamese.
+
+[1.0.0]: https://github.com/datlechin/flarum-mail-health/releases/tag/v1.0.0
