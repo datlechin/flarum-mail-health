@@ -38,12 +38,12 @@ export default class TestDelivery extends Component<TestDeliveryAttrs> {
           </div>
           <div aria-live="polite">
             {this.sentTo !== null && (
-              <Alert type="success" dismissible={false}>
+              <Alert type="success" className="MailHealth-alert" dismissible={false}>
                 {trans('sent', { email: this.sentTo })}
               </Alert>
             )}
             {this.error !== null && (
-              <Alert type="error" dismissible={false} title={trans('not_sent')}>
+              <Alert type="error" className="MailHealth-alert" dismissible={false} title={trans('not_sent')}>
                 <span dir="ltr">{this.error}</span>
               </Alert>
             )}
@@ -76,7 +76,7 @@ export default class TestDelivery extends Component<TestDeliveryAttrs> {
 
     return (
       <>
-        <Alert type={verdict === 'good' ? 'success' : verdict === 'bad' ? 'error' : 'warning'} dismissible={false}>
+        <Alert type={verdict === 'good' ? 'success' : verdict === 'bad' ? 'error' : 'warning'} className="MailHealth-alert" dismissible={false}>
           {trans(`verdict.${verdict}`, {
             server: authentication.server || trans('unknown_server'),
             domain: authentication.dmarc?.domain ?? trans('unknown_domain'),

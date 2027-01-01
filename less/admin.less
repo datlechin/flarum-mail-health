@@ -3,6 +3,10 @@
     margin: 0;
   }
 
+  &-alert {
+    overflow-wrap: anywhere;
+  }
+
   &-source {
     font-family: monospace;
   }
@@ -62,6 +66,7 @@
   &-content {
     flex: 1 1 auto;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   &-detail {
@@ -73,6 +78,5 @@
     color: var(--code-color);
     font-size: 12px;
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
   }
 }
