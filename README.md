@@ -12,7 +12,7 @@ Find out why your forum's emails don't arrive.
 composer require datlechin/flarum-mail-health
 ```
 
-Enable Mail Health under Admin > Extensions, then open the **Health** tab on the Email page. Needs Flarum 2.1 and PHP 8.3.
+Enable Mail Health under Admin > Extensions, then open the **Health** tab on the Email page. Needs Flarum 2.1.1 and PHP 8.3.
 
 ## Check the settings and domain
 

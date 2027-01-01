@@ -2,8 +2,8 @@ datlechin-mail-health:
   admin:
     tab: Tình trạng
     page:
-      text: Mail Health thêm thẻ Tình trạng vào trang Email.
-      button: Mở Mail Health
+      text: Phần kiểm tra nằm ở thẻ Tình trạng trong trang Email.
+      button: Mở thẻ Tình trạng
     alert:
       text: "{count} email không gửi được trong 24 giờ qua, và từ đó chưa có email nào gửi đi được."
       button: Xem lý do
@@ -71,6 +71,7 @@ datlechin-mail-health:
         ok: "{domain} có ghi rõ máy chủ nào được gửi email của nó."
         provider: Nhà cung cấp email của bạn lo phần này.
         missing: "{domain} không có bản ghi SPF nên nơi nhận không biết máy chủ nào được gửi email của nó. Nhà cung cấp email có thể cho bạn bản ghi này."
+        no_servers: "Bản ghi SPF của {domain} ghi rằng không máy chủ nào được gửi email. Hãy thêm bản ghi mà nhà cung cấp email đưa cho bạn."
         multiple: "{domain} có nhiều hơn một bản ghi SPF nên tất cả đều không hợp lệ. Hãy gộp thành một."
         invalid: "Không đọc được bản ghi SPF của {domain}."
         incomplete: "Bản ghi SPF của {domain} dẫn tới một bản ghi không đọc được."
@@ -97,7 +98,7 @@ datlechin-mail-health:
       email_help: Dùng hộp thư ngoài tên miền của bạn, như Gmail hoặc Outlook.
       send_button: Gửi
       sent: "Đã gửi tới {email}. Nhớ xem cả thư rác."
-      not_sent: "Email chưa được gửi:"
+      not_sent: Email chưa được gửi
       source_label: Header của email bạn nhận được
       source_help: "Trong Gmail, mở menu của email và chọn Hiển thị bản gốc. Trong Outlook, chọn Xem, rồi Xem nguồn thư. Sao chép tất cả và dán vào đây. Nội dung chỉ nằm trong trình duyệt của bạn."
       source_not_found: Không thấy header Authentication-Results. Hãy kiểm tra xem bạn đã sao chép header chứ không phải nội dung email.

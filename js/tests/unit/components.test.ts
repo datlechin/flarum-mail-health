@@ -141,6 +141,6 @@ describe('FailureList', () => {
     list.redraw();
 
     expect((request.mock.calls[1][0] as any).method).toBe('DELETE');
-    expect(list).toHaveElement('.Placeholder');
+    expect(list).toContainRaw('No failed emails.');
   });
 });

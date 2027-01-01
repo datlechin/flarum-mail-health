@@ -104,6 +104,10 @@ class DomainChecks
                 return new Result('spf', Status::Warning, 'missing', $params);
             }
 
+            if (preg_match('/^v=spf1\s+-all\s*$/i', $record)) {
+                return new Result('spf', Status::Error, 'no_servers', $params, $record);
+            }
+
             $issues = (new OnlineSemanticValidator($decoder))->validateDomain($domain, AbstractIssue::LEVEL_WARNING);
         } catch (MultipleSPFRecordsException) {
             return new Result('spf', Status::Error, 'multiple', $params);

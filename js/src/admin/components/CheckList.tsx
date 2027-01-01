@@ -21,7 +21,7 @@ const icons: Record<Status, string> = {
   ok: 'fas fa-check-circle',
   warning: 'fas fa-exclamation-triangle',
   error: 'fas fa-times-circle',
-  unknown: 'fas fa-question-circle',
+  unknown: 'fas fa-info-circle',
 };
 
 export default class CheckList extends Component<CheckListAttrs> {

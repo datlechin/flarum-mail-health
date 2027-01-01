@@ -4,7 +4,6 @@ import Component, { type ComponentAttrs } from 'flarum/common/Component';
 import Button from 'flarum/common/components/Button';
 import Link from 'flarum/common/components/Link';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
-import Placeholder from 'flarum/common/components/Placeholder';
 import humanTime from 'flarum/common/helpers/humanTime';
 import type Mithril from 'mithril';
 import type FailuresState from '../states/FailuresState';
@@ -38,7 +37,7 @@ export default class FailureList extends Component<FailureListAttrs> {
     const { groups, loading } = this.attrs.state;
 
     if (!groups) return loading ? <LoadingIndicator /> : null;
-    if (!groups.length) return <Placeholder text={trans('empty')} />;
+    if (!groups.length) return <p className="helpText">{trans('empty')}</p>;
 
     return (
       <div className="Form-group">
@@ -51,7 +50,7 @@ export default class FailureList extends Component<FailureListAttrs> {
             detail: group.reason,
           }))}
         />
-        <Button className="Button" onclick={() => this.clear()}>
+        <Button className="Button Button--danger" onclick={() => this.clear()}>
           {trans('clear_button')}
         </Button>
       </div>
@@ -68,7 +67,7 @@ export default class FailureList extends Component<FailureListAttrs> {
   }
 
   async clear(): Promise<void> {
-    const confirmed = await app.confirm({ message: trans('clear_confirmation'), confirmText: trans('clear_button') });
+    const confirmed = await app.confirm({ message: trans('clear_confirmation'), confirmText: trans('clear_button'), danger: true });
 
     if (confirmed) await this.attrs.state.clear();
   }

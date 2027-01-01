@@ -68,6 +68,12 @@ class DomainChecksTest extends TestCase
     }
 
     #[Test]
+    public function reports_an_spf_record_that_allows_no_server(): void
+    {
+        $this->assertSame('no_servers', $this->check(['example.com' => ['v=spf1 -all']])['spf']->code);
+    }
+
+    #[Test]
     public function reports_an_spf_record_that_cannot_be_read(): void
     {
         $this->assertSame('invalid', $this->check(['example.com' => ['v=spf1 ip4:nonsense -all']])['spf']->code);

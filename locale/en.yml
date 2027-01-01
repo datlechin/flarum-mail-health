@@ -2,8 +2,8 @@ datlechin-mail-health:
   admin:
     tab: Health
     page:
-      text: Mail Health adds a Health tab to the Email page.
-      button: Open Mail Health
+      text: The checks are in the Health tab of the Email page.
+      button: Open the Health tab
     alert:
       text: "{count, plural, one {# email} other {# emails}} could not be sent in the last 24 hours, and none has gone out since."
       button: See why
@@ -71,6 +71,7 @@ datlechin-mail-health:
         ok: "{domain} says which servers may send its emails."
         provider: Your email provider takes care of this.
         missing: "{domain} has no SPF record, so others can't tell which servers may send its emails. Your email provider can give you one."
+        no_servers: "The SPF record of {domain} says that no server may send its emails. Add the one your email provider gives you."
         multiple: "{domain} has more than one SPF record, which makes all of them invalid. Merge them into one."
         invalid: "The SPF record of {domain} can't be read."
         incomplete: "The SPF record of {domain} refers to a record that can't be read."
@@ -97,7 +98,7 @@ datlechin-mail-health:
       email_help: Use an inbox outside your own domain, such as Gmail or Outlook.
       send_button: Send
       sent: "Sent to {email}. Look in the spam folder too."
-      not_sent: "The email was not sent:"
+      not_sent: The email was not sent
       source_label: Headers of the email you received
       source_help: "In Gmail, open the email's menu and choose Show original. In Outlook, choose View, then View message source. Copy everything and paste it here. It stays in your browser."
       source_not_found: No Authentication-Results header was found. Make sure you copied the headers, not the text of the email.
@@ -130,7 +131,7 @@ datlechin-mail-health:
       users: "Not received by {users}."
       users_more: "Not received by {users} and {count} more."
       bounces: "Emails that were sent and came back are in the <a>Bounces tab</a>."
-      clear_button: Clear
+      clear_button: Clear list
       clear_confirmation: Delete the list of emails that could not be sent?
 
   email:

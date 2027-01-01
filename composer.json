@@ -28,7 +28,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "flarum/core": "^2.1",
+        "flarum/core": "^2.1.1",
         "mlocati/spf-lib": "^3.4"
     },
     "authors": [

@@ -3,6 +3,7 @@ import SettingsSection from 'flarum/admin/components/SettingsSection';
 import Component, { type ComponentAttrs } from 'flarum/common/Component';
 import Alert from 'flarum/common/components/Alert';
 import Button from 'flarum/common/components/Button';
+import FormGroup from 'flarum/common/components/FormGroup';
 import Stream from 'flarum/common/utils/Stream';
 import extractText from 'flarum/common/utils/extractText';
 import type Mithril from 'mithril';
@@ -28,45 +29,38 @@ export default class TestDelivery extends Component<TestDeliveryAttrs> {
   view() {
     return (
       <SettingsSection id="mail-health-test" label={trans('title')} description={trans('help')}>
-        <form className="Form-group" onsubmit={this.send.bind(this)}>
-          <label for="mail-health-email">{trans('email_label')}</label>
-          <div className="helpText" id="mail-health-email-help">
-            {trans('email_help')}
-          </div>
-          <div className="MailHealth-send">
-            <input id="mail-health-email" className="FormControl" type="email" required aria-describedby="mail-health-email-help" bidi={this.email} />
+        <form className="Form" onsubmit={this.send.bind(this)}>
+          <FormGroup type="email" label={trans('email_label')} help={trans('email_help')} stream={this.email} required />
+          <div className="Form-group Form-controls">
             <Button className="Button" type="submit" loading={this.sending} disabled={this.attrs.unsaved || !this.email().trim()}>
               {trans('send_button')}
             </Button>
           </div>
-          <div className="MailHealth-results" aria-live="polite">
-            {this.sentTo !== null && <p className="helpText">{trans('sent', { email: this.sentTo })}</p>}
+          <div aria-live="polite">
+            {this.sentTo !== null && (
+              <Alert type="success" dismissible={false}>
+                {trans('sent', { email: this.sentTo })}
+              </Alert>
+            )}
             {this.error !== null && (
-              <Alert type="error" dismissible={false}>
-                {trans('not_sent')} <code dir="ltr">{this.error}</code>
+              <Alert type="error" dismissible={false} title={trans('not_sent')}>
+                <span dir="ltr">{this.error}</span>
               </Alert>
             )}
           </div>
         </form>
-        <div className="Form-group">
-          <label for="mail-health-source">{trans('source_label')}</label>
-          <div className="helpText" id="mail-health-source-help">
-            {trans('source_help')}
-          </div>
-          <textarea
-            id="mail-health-source"
-            className="FormControl MailHealth-source"
-            rows={6}
-            dir="ltr"
-            spellcheck="false"
-            aria-describedby="mail-health-source-help"
-            placeholder="Authentication-Results: mx.google.com; dkim=pass ..."
-            bidi={this.source}
-          />
-          <div className="MailHealth-results" aria-live="polite">
-            {this.results()}
-          </div>
-        </div>
+        <FormGroup
+          type="textarea"
+          className="MailHealth-source"
+          label={trans('source_label')}
+          help={trans('source_help')}
+          stream={this.source}
+          rows={6}
+          dir="ltr"
+          spellcheck="false"
+          placeholder="Authentication-Results: mx.google.com; dkim=pass ..."
+        />
+        <div aria-live="polite">{this.results()}</div>
       </SettingsSection>
     );
   }

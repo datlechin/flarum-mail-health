@@ -3,31 +3,14 @@
     margin: 0;
   }
 
-  &-send {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    width: 100%;
-
-    .FormControl {
-      flex: 1 1 220px;
-      width: auto;
-    }
-  }
-
   &-source {
-    font-family: var(--code-font, monospace);
+    font-family: monospace;
   }
 
   &-results {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 100%;
-
-    &:empty {
-      display: none;
-    }
   }
 }
 
@@ -48,11 +31,14 @@
 
     p {
       margin: 2px 0 0;
-      color: var(--control-color);
     }
 
     &--ok .MailHealthChecks-icon {
       color: var(--control-success-color);
+
+      [data-theme^='dark'] & {
+        color: var(--enabled-color);
+      }
     }
 
     &--warning .MailHealthChecks-icon {
@@ -81,6 +67,11 @@
   &-detail {
     display: block;
     margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: var(--border-radius);
+    background: var(--code-bg);
+    color: var(--code-color);
+    font-size: 12px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
