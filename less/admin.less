@@ -1,0 +1,87 @@
+.MailHealth {
+  &-groupTitle {
+    margin: 0;
+  }
+
+  &-send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+
+    .FormControl {
+      flex: 1 1 220px;
+      width: auto;
+    }
+  }
+
+  &-source {
+    font-family: var(--code-font, monospace);
+  }
+
+  &-results {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.MailHealthChecks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+
+  &-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+
+    & + & {
+      border-top: 1px solid var(--control-bg);
+    }
+
+    p {
+      margin: 2px 0 0;
+      color: var(--control-color);
+    }
+
+    &--ok .MailHealthChecks-icon {
+      color: var(--control-success-color);
+    }
+
+    &--warning .MailHealthChecks-icon {
+      color: var(--alert-color);
+    }
+
+    &--error .MailHealthChecks-icon {
+      color: var(--error-color);
+    }
+
+    &--unknown .MailHealthChecks-icon {
+      color: var(--muted-color);
+    }
+  }
+
+  &-icon {
+    flex: 0 0 auto;
+    margin-top: 3px;
+  }
+
+  &-content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &-detail {
+    display: block;
+    margin-top: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

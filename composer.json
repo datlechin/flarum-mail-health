@@ -1,0 +1,121 @@
+{
+    "name": "datlechin/flarum-mail-health",
+    "description": "Find out why your forum's emails don't arrive.",
+    "keywords": [
+        "flarum",
+        "email",
+        "smtp",
+        "spf",
+        "dkim",
+        "dmarc"
+    ],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/datlechin/flarum-mail-health/issues",
+        "source": "https://github.com/datlechin/flarum-mail-health"
+    },
+    "homepage": "https://github.com/datlechin/flarum-mail-health",
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/datlechin"
+        },
+        {
+            "type": "custom",
+            "url": "https://buymeacoffee.com/ngoquocdat"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.1",
+        "mlocati/spf-lib": "^3.4"
+    },
+    "authors": [
+        {
+            "name": "Ngo Quoc Dat",
+            "email": "datlechin@gmail.com",
+            "homepage": "https://nqd.vn",
+            "role": "Developer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Datlechin\\MailHealth\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Datlechin\\MailHealth\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Mail Health",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-stethoscope",
+                "color": "#fff",
+                "backgroundColor": "#0f766e"
+            },
+            "optional-dependencies": [
+                "flarum-gdpr"
+            ],
+            "database-support": [
+                "mysql",
+                "mariadb",
+                "pgsql",
+                "sqlite"
+            ]
+        },
+        "flarum-cli": {
+            "modules": {
+                "admin": true,
+                "forum": false,
+                "js": true,
+                "jsCommon": false,
+                "css": true,
+                "locale": true,
+                "gitConf": true,
+                "githubActions": true,
+                "prettier": true,
+                "typescript": true,
+                "bundlewatch": false,
+                "frontendTesting": true,
+                "backendTesting": true,
+                "phpstan": true,
+                "editorConfig": true,
+                "styleci": true
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "test": [
+            "@test:unit",
+            "@test:integration"
+        ],
+        "test:unit": "phpunit -c tests/phpunit.unit.xml",
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": [
+            "@php tests/phpstan-setup.php",
+            "phpstan analyse"
+        ],
+        "clear-cache:phpstan": "phpstan clear-result-cache"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs all unit tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "laravel/pint": "^1.18",
+        "flarum/gdpr": "*"
+    }
+}

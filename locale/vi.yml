@@ -1,0 +1,144 @@
+datlechin-mail-health:
+  admin:
+    tab: Tình trạng
+    page:
+      text: Mail Health thêm thẻ Tình trạng vào trang Email.
+      button: Mở Mail Health
+    alert:
+      text: "{count} email không gửi được trong 24 giờ qua, và từ đó chưa có email nào gửi đi được."
+      button: Xem lý do
+    status:
+      ok: "Ổn:"
+      warning: "Cảnh báo:"
+      error: "Có lỗi:"
+      unknown: "Lưu ý:"
+
+    checks:
+      title: Cài đặt và tên miền
+      help: Kiểm tra cài đặt email đã lưu. Không gửi email nào.
+      run_button: Kiểm tra
+      unsaved: Hãy lưu thay đổi trước. Phần kiểm tra dùng cài đặt đã lưu.
+      connection_title: Kết nối
+      domain_title: Tên miền
+      sending:
+        title: Gửi email
+        ok: Trình gửi email đã được cài đặt.
+        invalid: Trình gửi email chưa cài đặt đủ nên Flarum không gửi gì cả. Hãy điền cài đặt trong thẻ Gửi.
+        disabled: Trình gửi đang chọn không gửi email. Hãy chọn trình khác trong thẻ Gửi.
+      from:
+        title: Địa chỉ gửi
+        ok: "Email được gửi từ {address}."
+        invalid: "{address} không phải địa chỉ email hợp lệ."
+        local: "{domain} không phải tên miền công khai nên đa số máy chủ từ chối email từ {address}. Hãy dùng địa chỉ thuộc tên miền của bạn."
+        mailbox: "Chỉ máy chủ của {domain} được gửi email từ {address}. Hãy dùng địa chỉ thuộc tên miền của bạn, hoặc gửi qua máy chủ SMTP của {domain}."
+      server:
+        title: Máy chủ email
+        not_smtp: Không thể kiểm tra trình gửi này nếu không gửi email. Hãy gửi email thử ở dưới.
+      host:
+        title: Tên máy chủ
+        ok: "Đã tìm thấy {host}."
+        not_found: "{host} không tồn tại, hoặc máy chủ của bạn không tra được. Hãy xem lại chính tả."
+      port:
+        title: Cổng
+        ok: "{host} có phản hồi ở cổng {port}."
+        timeout: "{host} không phản hồi ở cổng {port}. Nhiều nhà cung cấp hosting chặn cổng gửi email. Hãy hỏi họ, thử cổng 587 hoặc 2525, hoặc dùng trình gửi qua HTTPS như Mailgun hay Postmark."
+        refused: "{host} từ chối kết nối ở cổng {port}. Hãy xem lại số cổng. Cũng có thể nhà cung cấp hosting đang chặn cổng này."
+      handshake:
+        title: Mã hoá
+        ok: Kết nối được mã hoá.
+        not_offered: Máy chủ không hỗ trợ mã hoá nên mật khẩu và email được gửi ở dạng đọc được.
+        plain: Mã hoá đang tắt nên mật khẩu và email được gửi ở dạng đọc được. Chỉ nên dùng khi máy chủ email nằm trên cùng máy.
+        needs_ssl: Cổng 465 cần SSL. Hãy đổi Mã hoá thành SSL.
+        needs_tls: "Cổng {port} không bắt đầu bằng SSL. Hãy đổi Mã hoá thành TLS, hoặc dùng cổng 465."
+        certificate: Chứng chỉ của máy chủ không đáng tin. Hãy kiểm tra xem tên máy chủ có đúng với tên trên chứng chỉ không.
+        failed: Máy chủ có phản hồi nhưng không thiết lập được kết nối.
+      login:
+        title: Đăng nhập
+        ok: "Đã đăng nhập bằng {username}."
+        no_username: Chưa có tên đăng nhập nên bỏ qua bước này. Đa số máy chủ email yêu cầu đăng nhập.
+        not_offered: "Máy chủ không nhận đăng nhập trên kết nối này nên chưa kiểm tra được {username}. Có thể cần bật mã hoá trước."
+        failed: "Máy chủ không chấp nhận tên đăng nhập hoặc mật khẩu của {username}. Một số nhà cung cấp như Gmail cần mật khẩu ứng dụng."
+      domain:
+        title: Tên miền
+        ok: "{domain} có tồn tại."
+        missing: "{domain} không có bản ghi MX hay A nên nhiều máy chủ từ chối email của nó."
+        local: "{domain} không phải tên miền công khai nên không có gì để kiểm tra."
+        mailbox: "{domain} không phải tên miền của bạn nên bạn không sửa được bản ghi của nó."
+        dns_disabled: Nhà cung cấp hosting đã tắt tra cứu DNS trong PHP. Hãy gửi email thử ở dưới.
+        dns_failed: "Không tra được bản ghi của {domain}. Hãy thử lại sau ít phút."
+      spf:
+        title: SPF
+        ok: "{domain} có ghi rõ máy chủ nào được gửi email của nó."
+        provider: Nhà cung cấp email của bạn lo phần này.
+        missing: "{domain} không có bản ghi SPF nên nơi nhận không biết máy chủ nào được gửi email của nó. Nhà cung cấp email có thể cho bạn bản ghi này."
+        multiple: "{domain} có nhiều hơn một bản ghi SPF nên tất cả đều không hợp lệ. Hãy gộp thành một."
+        invalid: "Không đọc được bản ghi SPF của {domain}."
+        incomplete: "Bản ghi SPF của {domain} dẫn tới một bản ghi không đọc được."
+        too_many_lookups: "Bản ghi SPF của {domain} cần hơn 10 lần tra DNS nên không hợp lệ. Hãy bỏ các dịch vụ không còn dùng, hoặc gửi từ tên miền con."
+        dns_failed: "Không tra được bản ghi SPF của {domain}. Hãy thử lại sau ít phút."
+      dkim:
+        title: DKIM
+        ok: "{domain} có khoá DKIM tên là {selector}. Hãy gửi email thử để biết email có được ký bằng khoá này không."
+        not_found: "Không thấy khoá DKIM của {domain} ở các tên thường gặp. Khoá có thể mang tên khác. Hãy gửi email thử để biết chắc."
+        dns_failed: "Không tra được khoá DKIM của {domain}. Hãy thử lại sau ít phút."
+      dmarc:
+        title: DMARC
+        enforced: "{policy, select, reject {Email từ {domain} không đạt SPF và DKIM sẽ bị từ chối.} other {Email từ {domain} không đạt SPF và DKIM sẽ vào thư rác.}}"
+        none: "{domain} có bản ghi DMARC chỉ để theo dõi."
+        missing: "{domain} không có bản ghi DMARC. Gmail và Outlook bắt buộc với bên gửi nhiều email. Có thể bắt đầu bằng \"v=DMARC1; p=none\"."
+        multiple: "{domain} có nhiều hơn một bản ghi DMARC nên tất cả bị bỏ qua. Hãy giữ lại một."
+        invalid: "Bản ghi DMARC của {domain} không có chính sách hợp lệ."
+        dns_failed: "Không tra được bản ghi DMARC của {domain}. Hãy thử lại sau ít phút."
+
+    test:
+      title: Thử gửi thật
+      help: Máy chủ có thể nhận email rồi vẫn bỏ đi. Chỉ hộp thư nhận mới cho biết email được đánh giá thế nào.
+      email_label: Gửi email thử tới
+      email_help: Dùng hộp thư ngoài tên miền của bạn, như Gmail hoặc Outlook.
+      send_button: Gửi
+      sent: "Đã gửi tới {email}. Nhớ xem cả thư rác."
+      not_sent: "Email chưa được gửi:"
+      source_label: Header của email bạn nhận được
+      source_help: "Trong Gmail, mở menu của email và chọn Hiển thị bản gốc. Trong Outlook, chọn Xem, rồi Xem nguồn thư. Sao chép tất cả và dán vào đây. Nội dung chỉ nằm trong trình duyệt của bạn."
+      source_not_found: Không thấy header Authentication-Results. Hãy kiểm tra xem bạn đã sao chép header chứ không phải nội dung email.
+      unknown_domain: tên miền không rõ
+      unknown_server: Máy chủ nhận
+      verdict:
+        good: "{server} xác nhận email này đúng là từ {domain}. Email vẫn có thể vào thư rác vì nội dung hoặc uy tín của máy chủ."
+        partial: "{server} chấp nhận một phần. Hãy cài đặt DMARC để nơi nhận xác nhận được email là của bạn."
+        bad: "{server} không xác nhận được email này từ tên miền của bạn nên email dễ bị từ chối hoặc vào thư rác."
+      spf:
+        pass: "Máy chủ gửi email này được phép gửi cho {domain}."
+        fail: "Máy chủ gửi email này không có trong bản ghi SPF của {domain} ({result})."
+        none: Không thấy bản ghi SPF.
+      dkim:
+        pass: "Email được {domain} ký."
+        fail: "Chữ ký của {domain} không hợp lệ ({result})."
+        none: Email không có chữ ký. Hãy bật DKIM ở nhà cung cấp email.
+      dmarc:
+        pass: "Email khớp với {domain}, tên miền trong địa chỉ gửi."
+        fail: "Cả SPF lẫn DKIM đều không đạt cho {domain}, tên miền trong địa chỉ gửi ({result})."
+        none: Không thấy bản ghi DMARC.
+
+    failures:
+      title: Email không gửi được
+      help: Trong 30 ngày qua, gộp theo lý do. Nội dung email không được lưu.
+      empty: Không có email nào bị lỗi.
+      count: "{count} email"
+      last: "Lỗi gần nhất {time}."
+      last_resolved: "Lỗi gần nhất {time}. Từ đó đã có email gửi đi được."
+      users: "Người không nhận được: {users}."
+      users_more: "Người không nhận được: {users} và {count} người khác."
+      bounces: "Email đã gửi nhưng bị trả lại nằm trong <a>thẻ Bounces</a>."
+      clear_button: Xoá danh sách
+      clear_confirmation: Xoá danh sách email không gửi được?
+
+  email:
+    subject: "{forum}: email thử"
+    body: "Đây là email thử từ cài đặt Email của diễn đàn. Để biết dịch vụ email đánh giá thế nào, hãy sao chép header của email này và dán vào thẻ Tình trạng."
+
+  lib:
+    gdpr:
+      export_description: Những lần không gửi được email cho người dùng, và lý do.
+      anonymize_description: Xoá liên kết giữa người dùng và các email không gửi được.
+      delete_description: Xoá ghi nhận về các email không gửi được cho người dùng.
